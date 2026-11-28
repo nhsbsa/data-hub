@@ -8,16 +8,18 @@
 <!-- Set the prototype version folder number here for links to work correctly in the header (layout.html) -->
 {% set prototypeVersion = 'v6' %}
 
-{% if data.editOrCreate === 'edit' %}
-  
-  {% set pageHeader = 'Edit list page' %}
-  {% set buttonText = 'Update list page' %}
-  {% set updatedOrCreated = 'updated' %}
+{% if data.listID %}
 
   {% set items = ( 'app/assets/csv/pages/' ) | getDirectoryFiles | getJSONFromCSVs %}
   {% set num = ( data.listID | int ) - 1 %}
   {% set item = items[( num or 0 )] %}
 
+{% endif %}
+
+{% if data.editOrCreate === 'edit' %}
+  {% set pageHeader = 'Edit list page' %}
+  {% set buttonText = 'Update list page' %}
+  {% set updatedOrCreated = 'updated' %}
 {% else %}
   {% set pageHeader = 'Create list page' %}
   {% set buttonText = 'Create list page' %}
@@ -38,6 +40,7 @@
 
 
 {% block content %}
+
 <div class="nhsuk-grid-row">
     <div class="nhsuk-grid-column-full">
 
