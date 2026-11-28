@@ -122,12 +122,36 @@
 <div class="nhsuk-grid-row">
     <div class="nhsuk-grid-column-two-thirds">
         
-        <div class="nhsuk-card nhsuk-card--feature">
-            <div class="nhsuk-card__content">
-                <h2 class="nhsuk-card__heading">No child pages</h2>
-                <p>Create a child page to build this list page.</p>
+
+        {% if data.noChildren === 'true' %}
+        
+            <div class="nhsuk-card nhsuk-card--feature">
+                <div class="nhsuk-card__content">
+                    <h2 class="nhsuk-card__heading">No child pages</h2>
+                    <p>Create a child page to build this list page.</p>
+                </div>
             </div>
-        </div>
+        
+        {% else %}
+
+            <h2 class="nhsuk-heading-l nhsuk-u-visually-hidden">In this section</h2>
+
+            <h3 class="nhsuk-heading-m"><a class="nhsuk-link--no-visited-state" href="#">Child page 01</a></h3>
+            <p class="nhsuk-u-margin-bottom-0">Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
+            
+            <hr />
+
+            <h3 class="nhsuk-heading-m"><a class="nhsuk-link--no-visited-state" href="/data-hub/mvp/v6/explore/">Child page 02</a></h3>
+            <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+            
+            <hr />
+
+            <h3 class="nhsuk-heading-m"><a class="nhsuk-link--no-visited-state" href="/data-hub/mvp/v6/explore/">Child page 03</a></h3>
+            <p>Dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ratione voluptatem sequi nesciunt.</p>
+            
+            <hr />
+
+        {% endif %}
         
         {{ item.list_after_list | processMarkdown | safe }}
     
