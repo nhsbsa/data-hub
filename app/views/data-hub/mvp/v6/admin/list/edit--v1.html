@@ -8,15 +8,15 @@
 <!-- Set the prototype version folder number here for links to work correctly in the header (layout.html) -->
 {% set prototypeVersion = 'v6' %}
 
-{% if data.listID %}
+{% if pageID %}
 
   {% set items = ( 'app/assets/csv/pages/' ) | getDirectoryFiles | getJSONFromCSVs %}
-  {% set num = ( data.listID | int ) - 1 %}
-  {% set item = items[( num or 0 )] %}
+  {% set num = ( ( pageID | int ) or 1 ) - 1 %}
+  {% set item = items[( num )] %}
 
 {% endif %}
 
-{% if data.editOrCreate === 'edit' %}
+{% if editOrCreate === 'edit' %}
   {% set pageHeader = 'Edit list page' %}
   {% set buttonText = 'Update list page' %}
   {% set updatedOrCreated = 'updated' %}
@@ -45,7 +45,7 @@
     <div class="nhsuk-grid-column-full">
 
         {% if item.list_name %}<span class="nhsuk-caption-l">{{ item.list_name }}</span>{% endif %}
-        <h1 class="nhsuk-heading-l nhsuk-u-margin-bottom-4">{{ pageHeader }}</h1>
+        <h1 class="nhsuk-heading-l">{{ pageHeader }}</h1>
 
         {% if data.parentPage === 'noParent' %}
           {{ insetText( { html: '<p><strong>Parent page:</strong> This is the home page</p>' } ) }}
@@ -166,7 +166,7 @@
               },
               rows: '3',
               hint: {
-                text: 'This text appears in the blue header bar'
+                text: 'This text appears in the blue header bar and list page description (if shown )'
               },
               id: 'listDescription',
               name: 'listDescription',

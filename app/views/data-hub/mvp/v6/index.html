@@ -38,7 +38,6 @@
 <!-- Main content of the page -->
 {% block content %}
 
-
 {% if data.userType | containsUserType('admin') and data.signedIn === 'yes' %}
 
  <!-- ADMIN OPTIONS -->
@@ -47,7 +46,7 @@
 
 
 
-        {% if data.pageCreated === 'true' or data.pageUpdated === 'true' or data.pageDeleted === 'true' %}
+        {% if pageCreated === 'true' or pageUpdated === 'true' or pageDeleted === 'true' %}
 
             <div class="nhsuk-notification-banner nhsuk-notification-banner--success nhsuk-u-margin-bottom-4" data-module="nhsuk-notification-banner" role="region" aria-labelledby="nhsuk-notification-banner-title" data-nhsuk-notification-banner-init="">
                 <div class="nhsuk-notification-banner__header">
@@ -55,11 +54,11 @@
                     <svg class="nhsuk-icon nhsuk-icon--tick" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" focusable="false" aria-hidden="true">
                         <path d="M11.4 17.5a2 2 0 0 1-2.7.1h-.1L4 12.8a1.5 1.5 0 0 1 2.1-2L10 14.7l8.1-8.1a1.5 1.5 0 1 1 2.2 2l-8.9 9Z"></path>
                     </svg> 
-                    {% if data.pageCreated === 'true' %}
+                    {% if pageCreated === 'true' %}
                       You successfully created the page
-                    {% elif data.pageUpdated === 'true' %}
+                    {% elif pageUpdated === 'true' %}
                       You successfully updated the page
-                    {% elif data.pageDeleted === 'true' %}
+                    {% elif pageDeleted === 'true' %}
                         You successfully deleted "{{ data.deletedPageTitle or 'Page title' }}"
                     {% endif %}
                     </h2>
@@ -80,13 +79,13 @@
                     {% if data.settings[prototypeVersion].allowListFunctionality === 'true' %}
 
                         {{ button({
-                            href: 'admin/list/edit?id=&tag=&editOrCreate=edit&parentPage=noParent&listID=1',
+                            href: 'admin/list/edit?id=&tag=&editOrCreate=edit&parentPage=noParent&pageID=1',
                             text: 'Edit page',
                             classes: 'nhsuk-button--admin nhsuk-button--small'
                         }) }}
 
                         {{ button({
-                            href: 'admin/list/edit?id=&tag=&editOrCreate=&parentPage=Data%20Hub&listID=',
+                            href: 'admin/list/edit?id=&tag=&editOrCreate=&parentPage=Data%20Hub&pageID=',
                             text: 'Create list page',
                             classes: 'nhsuk-button--admin nhsuk-button--small'
                         }) }}
@@ -96,7 +95,7 @@
                     {% if data.settings[prototypeVersion].allowContentFunctionality === 'true' %}
 
                         {{ button({
-                            href: 'admin/content/edit?id=&tag=&parentPage=Data%20Hub',
+                            href: 'admin/content/edit?id=&tag=&parentPage=Data%20Hub&editOrCreate=create',
                             text: 'Create content page',
                             classes: 'nhsuk-button--admin nhsuk-button--small'
                         }) }}
@@ -148,7 +147,7 @@
 
         <hr />-->
 
-        {% if data.userType | containsUserType('admin') and data.signedIn === 'yes' and data.pageDeleted !== 'true' %}
+        {% if data.userType | containsUserType('admin') and data.signedIn === 'yes' and pageDeleted !== 'true' %}
 
 
             {% if data.settings[prototypeVersion].allowListFunctionality === 'true' or  data.settings[prototypeVersion].allowContentFunctionality === 'true' %}

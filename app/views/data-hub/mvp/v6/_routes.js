@@ -8,11 +8,13 @@ const router = express.Router();
 //
 router.use((req, res, next) => {
 
-    // Temp vars, delete after use
+    console.log('ALL PAGES USE');
 
-    const vars = ['pageUpdated','pageCreated','pageDeleted','editOrCreate'];
-  
+    // Convert certain variables to locals and delete them after use
+    const vars = ['pageUpdated','pageCreated','pageDeleted','updatedOrCreated','editOrCreate','pageID'];
+
     vars.forEach( function( thisVar ){
+        res.locals[thisVar] = req.session.data[thisVar];
         delete req.session.data[thisVar];
     });
 
@@ -69,7 +71,7 @@ router.post( /report\/edit/, (req, res) => {
 
     const id = req.session.data.id || '';
     const tag = req.session.data.tag || '';
-    const updatedOrCreated = req.session.data.updatedOrCreated || 'updated';
+    const updatedOrCreated = ( res.locals.updatedOrCreated ) ? res.locals.updatedOrCreated : 'updated';
 
     let extra = '';
     if( updatedOrCreated === 'created' ){
@@ -91,7 +93,7 @@ router.post( /list\/edit/, (req, res) => {
 
     console.log( 'LIST/EDIT (POST)' );
 
-    const updatedOrCreated = req.session.data.updatedOrCreated || 'updated';
+    const updatedOrCreated = ( res.locals.updatedOrCreated ) ? res.locals.updatedOrCreated : 'updated';
 
     let extra = '';
     if( updatedOrCreated === 'created' ){
@@ -100,7 +102,7 @@ router.post( /list\/edit/, (req, res) => {
         extra = '?pageUpdated=true';
     }
 
-    const destination = ( req.session.data.listID === '2' ) ? '../../example-list-page' + extra : '../../' + extra ;
+    const destination = ( req.session.data.pageID === '2' ) ? '../../example-list-page' + extra : '../../' + extra ;
 
     res.redirect( destination );
 
@@ -120,7 +122,7 @@ router.get( /list\/edit/, (req, res) => {
     }
 
     // Clear variables if creating new page
-    if( req.session.data.editOrCreate !== 'edit' ){
+    if( res.locals.editOrCreate && res.locals.editOrCreate !== 'edit' ){
         
         const fields = [
             'listShowOnParent',
@@ -130,6 +132,66 @@ router.get( /list\/edit/, (req, res) => {
             'listDescription',
             'listRightColumn',
             'listAfterList'
+        ];
+        fields.forEach( function( field ){
+            delete req.session.data[field];
+        } );
+
+    }
+
+    res.render( req.originalUrl.split('?')[0].replace(/^\//, '') + '.html', {
+        data: req.session.data
+    });
+
+});
+
+
+//
+// CONTENT / EDIT (POST)
+//
+router.post( /content\/edit/, (req, res) => {
+
+    console.log( 'CONTENT/EDIT (POST)' );
+
+    const updatedOrCreated = ( res.locals.updatedOrCreated ) ? res.locals.updatedOrCreated : 'updated';
+
+    let extra = '';
+    if( updatedOrCreated === 'created' ){
+        extra = '?pageCreated=true';
+    } else {
+        extra = '?pageUpdated=true';
+    }
+
+    const destination = '../../example-content-page' + extra;
+
+    res.redirect( destination );
+
+});
+
+
+//
+// CONTENT / EDIT (GET)
+//
+router.get( /content\/edit/, (req, res) => {
+
+    console.log( 'CONTENT/EDIT (GET)' );
+
+     // Make sure we're signed in
+    if( req.session.data.signedIn !== 'yes' ){
+        req.session.data.signedIn = 'yes';
+    }
+
+    // Clear variables if creating new page
+    if( res.locals.editOrCreate && res.locals.editOrCreate !== 'edit' ){
+        
+        const fields = [
+            'contentShowOnParent',
+            'contentPageSlug',
+            'contentStatus',
+            'contentName',
+            'contentDescription',
+            'contentRightColumn',
+            'contentContent'
         ];
         fields.forEach( function( field ){
             delete req.session.data[field];

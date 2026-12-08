@@ -9,7 +9,8 @@
 {% set prototypeVersion = 'v6' %}
 
 {% set items = ( 'app/assets/csv/pages/' ) | getDirectoryFiles | getJSONFromCSVs %}
-{% set item = items[1] %}
+{% set num = 2 %}
+{% set item = items[num-1] %}
 
 <!-- Set the page title -->
 {% block pageTitle %}{{ serviceName }} - NHSBSA{% endblock %}
@@ -56,7 +57,7 @@
 
 
 
-        {% if data.pageUpdated === 'true' %}
+        {% if pageUpdated === 'true' %}
 
             <div class="nhsuk-notification-banner nhsuk-notification-banner--success nhsuk-u-margin-bottom-4" data-module="nhsuk-notification-banner" role="region" aria-labelledby="nhsuk-notification-banner-title" data-nhsuk-notification-banner-init="">
                 <div class="nhsuk-notification-banner__header">
@@ -77,13 +78,13 @@
            <div class="nhsuk-button-group">
 
             {{ button({
-                href: 'admin/list/edit?id=&tag=&editOrCreate=edit&parentPage=Data%20Hub&listID=2',
+                href: 'admin/list/edit?id=&tag=&editOrCreate=edit&parentPage=Data%20Hub&pageID=' + num,
                 text: 'Edit page',
                 classes: 'nhsuk-button--admin nhsuk-button--small'
             }) }}
 
             {{ button({
-                href: 'admin/list/edit?id=&tag=&parentPage=Example%20List%20Page&listID=',
+                href: 'admin/list/edit?id=&tag=&parentPage=Example%20List%20Page&pageID=',
                 text: 'Create list page',
                 classes: 'nhsuk-button--admin nhsuk-button--small'
             }) }}
@@ -99,7 +100,7 @@
             {% endif %}
 
             {{ button({
-                href: 'admin/list/delete?listID=2',
+                href: 'admin/list/delete?pageID=' + num,
                 text: 'Delete page',
                 classes: 'nhsuk-button--secondary nhsuk-button--small'
               }) }}

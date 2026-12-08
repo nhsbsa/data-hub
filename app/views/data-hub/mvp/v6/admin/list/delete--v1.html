@@ -9,7 +9,7 @@
 {% set prototypeVersion = 'v6' %}
 
 {% set items = ( 'app/assets/csv/pages/' ) | getDirectoryFiles | getJSONFromCSVs %}
-{% set num = ( data.listID | int ) - 1 %}
+{% set num = ( pageID | int ) - 1 %}
 {% set item = items[( num or 0 )] %}
 
 <!-- Set the page title -->
