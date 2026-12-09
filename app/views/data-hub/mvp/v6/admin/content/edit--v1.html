@@ -190,6 +190,25 @@
           </div>
 
 
+          <div class="nhsuk-u-reading-width">
+
+            {{ textarea({
+              label: {
+                text: 'Right column',
+                isPageHeading: false
+              },
+              rows: '10',
+              hint: {
+                html: 'You can use <a target="_blank" href="https://www.markdownguide.org/basic-syntax/">Markdown (opens in a new tab)</a> in this field'
+              },
+              id: 'contentRightColumn',
+              name: 'contentRightColumn',
+              value: ( data.contentRightColumn or item.content_right_column )
+            }) }}
+
+          </div>
+
+
           {{ button( { text: buttonText } ) }}
 
         </form>
