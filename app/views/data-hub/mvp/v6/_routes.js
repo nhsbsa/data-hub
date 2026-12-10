@@ -102,7 +102,7 @@ router.post( /list\/edit/, (req, res) => {
         extra = '?pageUpdated=true';
     }
 
-    const destination = ( req.session.data.pageID === '2' ) ? '../../example-list-page' + extra : '../../' + extra ;
+    const destination = ( req.session.data.pageID === '1' ) ? '../../' + extra : '../../example-list-page' + extra ;
 
     res.redirect( destination );
 
