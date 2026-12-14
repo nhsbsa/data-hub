@@ -78,8 +78,9 @@
             <hr class="nhsuk-u-margin-top-0 nhsuk-u-margin-bottom-4">
 
             <div class="nhsuk-button-group">
-                {{ button({ text: 'Default', href: 'data-hub/mvp/v6/?userType=' }) }}
-                {{ button({ text: 'Admin', href: 'data-hub/mvp/v6/?userType[]=admin' }) }}
+                {{ button({ text: 'Default', href: 'data-hub/mvp/v6/?userType=', small: true }) }}
+                {{ button({ text: 'Admin', href: 'data-hub/mvp/v6/?userType[]=admin', small: true }) }}
+                {{ button({ text: 'Admin (signed in)', href: 'data-hub/mvp/v6/?userType[]=admin&signedIn=yes', small: true }) }}
             </div>
 
         {% endcall %}
