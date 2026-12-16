@@ -17,8 +17,8 @@
   {% block header %}
 
     {% block headerTop %}
-      {% if data.alert === 'true' %}
-      <div class="nhsuk-alert-banner">
+      {% if data.alert %}
+      <div class="nhsuk-alert-banner{% if data.alert === 'important' %} nhsuk-alert-banner--important{% endif %}">
             <div class="nhsuk-width-container">
           
               <div>
@@ -27,20 +27,22 @@
 
                       <h2 class="nhsuk-heading-s nhsuk-u-margin-bottom-2">Scheduled maintenance</h2>
                       <p>There will be no service from 9am until 10am on Friday 15 January 2027.</p>
-                      <!--<p><a href="#">More information</a></p>-->
+                      <p><a href="#">More information</a></p>
 
                     </div>
 
-                    <div>
+                    {% if data.alert !== 'important' %}
+                      <div>
 
-                      {{ button({
-                          text: 'Close',
-                          small: true,
-                          variant: 'reverse',
-                          href: '?alert='
-                      }) }}
+                        {{ button({
+                            text: 'Close',
+                            small: true,
+                            variant: 'reverse',
+                            href: '?alert='
+                        }) }}
 
-                    </div>
+                      </div>
+                    {% endif %}
 
                 </div>
                 

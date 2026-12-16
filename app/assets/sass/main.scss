@@ -265,14 +265,17 @@ h3 .nhsuk-tag--draft {
 .nhsuk-success-banner,
 .nhsuk-alert-banner {
     background-color: #007f3b;
-    color: white;
     padding: 24px 0;
     position: relative;
 }
 
 .nhsuk-alert-banner {
     background-color: $color_nhsuk-grey-1;
-    border-bottom: 1px solid white;
+    border-bottom: 5px solid white;
+}
+
+.nhsuk-alert-banner.nhsuk-alert-banner--important {
+    background-color: $color_nhsuk-warm-yellow;
 }
 
 .nhsuk-success-banner a.nhsuk-button,
@@ -280,15 +283,21 @@ h3 .nhsuk-tag--draft {
     margin: 10px 0 0 0;
 }
 
-.nhsuk-alert-banner a:not(.nhsuk-button) {
+.nhsuk-alert-banner:not(.nhsuk-alert-banner--important),
+.nhsuk-alert-banner:not(.nhsuk-alert-banner--important) a:not(.nhsuk-button) {
     color: white;
 }
 
-.nhsuk-alert-banner a:focus {
+.nhsuk-alert-banner.nhsuk-alert-banner--important a:not(.nhsuk-button){
+    color: $nhsuk-text-colour;
+}
+
+.nhsuk-alert-banner a:focus,
+.nhsuk-alert-banner:not(.nhsuk-alert-banner--important) a:focus,
+.nhsuk-alert-banner.nhsuk-alert-banner--important a:focus {
     color: black;
 }
 
-.nhsuk-success-banner a:not(.nhsuk-button),
 .nhsuk-success-banner a:not(.nhsuk-button):visited  {
     color: white;
 }
