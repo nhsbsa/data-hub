@@ -25,9 +25,16 @@
                 
                     <div class="nhsuk-u-reading-width">
 
-                      <h2 class="nhsuk-heading-s nhsuk-u-margin-bottom-2">Scheduled maintenance</h2>
-                      <p>There will be no service from 9am until 10am on Friday 15 January 2027.</p>
-                      <p><a href="#">More information</a></p>
+                      {% if data.alert === 'urgent' %}
+                        <h2 class="nhsuk-heading-xs nhsuk-u-margin-bottom-2">Microsoft outage</h2>
+                        <p>You can't currently use [product]. Microsoft are working to fix the probelems. <a href="#">Read the latest update</a>.</p>
+                      {% elif data.alert === 'important' %}
+                        <h2 class="nhsuk-heading-s nhsuk-u-margin-bottom-2">Report unavailable</h2>
+                        <p>You can't currently use [reports or feature] in [product]. Everything else is working. We'll update this message by [time and date]. <a href="#">Read the latest update</a>.</p>
+                      {% else %}
+                        <h2 class="nhsuk-heading-xs nhsuk-u-margin-bottom-2">Planned maintenance</h2>
+                        <p>There will be no service from [time] on [date].</p>
+                      {% endif %}
 
                     </div>
 
