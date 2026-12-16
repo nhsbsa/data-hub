@@ -18,7 +18,7 @@
 
   {% block headerTop %}
       {% if data.alert %}
-      <div class="nhsuk-alert-banner{% if data.alert === 'important' %} nhsuk-alert-banner--important{% endif %}">
+      <div class="nhsuk-alert-banner{% if data.alert === 'important' %} nhsuk-alert-banner--important{% elif data.alert === 'urgent' %} nhsuk-alert-banner--urgent{% endif %}">
             <div class="nhsuk-width-container">
           
               <div>
@@ -31,7 +31,7 @@
 
                     </div>
 
-                    {% if data.alert !== 'important' %}
+                    {% if data.alert !== 'important' and data.alert !== 'urgent' %}
                       <div>
 
                         {{ button({

@@ -278,6 +278,10 @@ h3 .nhsuk-tag--draft {
     background-color: $color_nhsuk-warm-yellow;
 }
 
+.nhsuk-alert-banner.nhsuk-alert-banner--urgent {
+    background-color: $color_nhsuk-red;
+}
+
 .nhsuk-success-banner a.nhsuk-button,
 .nhsuk-alert-banner a.nhsuk-button {
     margin: 10px 0 0 0;
