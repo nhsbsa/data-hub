@@ -7,6 +7,7 @@ module.exports = {
     
     signedIn: 'no',
     userType: '',
+    alert: true,
 
     //
     // VERSION SPECIFIC SETTINGS

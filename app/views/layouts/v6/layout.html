@@ -15,8 +15,41 @@
   <!-- Edit the header -->
   <!-- Header code examples can be found at https://service-manual.nhs.uk/design-system/components/header -->
   {% block header %}
-  
-    {% block headerTop %}{% endblock %}
+
+  {% block headerTop %}
+      {% if data.alert === 'true' %}
+      <div class="nhsuk-alert-banner">
+            <div class="nhsuk-width-container">
+          
+              <div>
+                
+                    <div class="nhsuk-u-reading-width">
+
+                      <h2 class="nhsuk-heading-s nhsuk-u-margin-bottom-2">Scheduled maintenance</h2>
+                      <p>There will be no service from 9am until 10am on Friday 15 January 2027.</p>
+                      <!--<p><a href="#">More information</a></p>-->
+
+                    </div>
+
+                    <div>
+
+                      {{ button({
+                          text: 'Close',
+                          small: true,
+                          variant: 'reverse',
+                          href: '?alert='
+                      }) }}
+
+                    </div>
+
+                </div>
+                
+
+            </div>
+        </div>
+        
+      {% endif %}
+    {% endblock %}
 
     {% if data.signedIn == 'yes' %}
     {% set accountItems = [] %}
